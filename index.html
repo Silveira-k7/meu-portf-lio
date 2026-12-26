@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>João Pedro Silveira — Desenvolvimento de Software</title>
+  <meta name="description" content="Portfólio de João Pedro Silveira, estudante de Sistemas de Informação na PUC-Campinas em busca de estágio ou vaga júnior em desenvolvimento de software." />
+  <!-- Prévia do link (WhatsApp, LinkedIn). Ao publicar, troque "./imagem/previa.jpg" pelo endereço completo, com https:// -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="João Pedro Silveira — Desenvolvimento de Software" />
+  <meta property="og:description" content="Projetos em web, APIs, dados e IA. Aberto a estágio ou vaga júnior, presencial ou remoto." />
+  <meta property="og:image" content="./imagem/previa.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" type="image/x-icon" href="./favicon.ico?v=2" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./imagem/logo/favicon-32x32.png?v=2" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./imagem/logo/favicon-192x192.png?v=2" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./imagem/logo/apple-touch-icon.png?v=2" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+    media="print"
+    onload="this.media='all'"
+  />
+  <link rel="stylesheet" href="./styles.css?v=41" />
+</head>
+<body>
+  <section class="hero" id="inicio" aria-label="Apresentação">
+    <video
+      id="hero-video"
+      class="hero__video"
+      poster="./imagem/abertura.webp"
+      autoplay
+      muted
+      playsinline
+      preload="auto"
+    >
+      <source media="(max-width: 900px)" src="./videos/abertura-celular.mp4" type="video/mp4" />
+      <source src="./videos/abertura.mp4" type="video/mp4" />
+    </video>
+
+    <div class="hero__scrim" aria-hidden="true"></div>
+
+    <div class="hero__overlay">
+      <div class="hero__left">
+        <p class="hero__kicker">Olá, eu sou</p>
+        <h1 class="hero__title">
+          João Pedro<br />
+          Silveira
+        </h1>
+      </div>
+
+      <div class="hero__right">
+        <p class="hero__statement">
+          Desenvolvimento de Software<br />
+          <span class="hero__goal">Estágio ou Júnior</span>
+        </p>
+        <p class="hero__summary">
+          Estudante de Sistemas de Informação na PUC-Campinas. Desenvolvo aplicações web, APIs e soluções com IA, com experiência em suporte e infraestrutura. Valinhos – SP.
+        </p>
+        <div class="hero__actions">
+          <a
+            href="./curriculo-joao-pedro-silveira.pdf"
+            download="Curriculo-Joao-Pedro-Silveira.pdf"
+            class="hero__link hero__link--primary"
+          >
+            Baixar currículo (PDF) <span aria-hidden="true">↓</span>
+          </a>
+          <a href="https://github.com/Silveira-k7" class="hero__social" target="_blank" rel="noopener noreferrer" aria-label="GitHub (abre em nova aba)" title="GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" /></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/jo%C3%A3o-silveira20/" class="hero__social" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (abre em nova aba)" title="LinkedIn">
+            <svg viewBox="0 0 128 128" aria-hidden="true"><path d="M116 3H12a8.91 8.91 0 00-9 8.8v104.42a8.91 8.91 0 009 8.78h104a8.93 8.93 0 009-8.81V11.77A8.93 8.93 0 00116 3zM39.17 107H21.06V48.73h18.11zm-9-66.21a10.5 10.5 0 1110.49-10.5 10.5 10.5 0 01-10.54 10.48zM107 107H88.89V78.65c0-6.75-.12-15.44-9.41-15.44s-10.87 7.36-10.87 15V107H50.53V48.73h17.36v8h.24c2.42-4.58 8.32-9.41 17.13-9.41C103.6 47.28 107 59.35 107 75z" /></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Aparece só depois que a abertura sai da tela -->
+  <nav class="site-nav" id="site-nav" aria-label="Seções do site">
+    <a href="#projetos">Projetos</a>
+    <a href="#experiencias">Experiência</a>
+    <a href="#formacao">Formação</a>
+    <a href="#competencias">Stack</a>
+    <a href="#contato">Contato</a>
+  </nav>
+
+  <main id="conteudo" class="content">
+    <section class="section section--about" id="resumo" aria-labelledby="resumo-titulo">
+      <div class="about-grid">
+        <div class="section__head about-head">
+          <p class="section__kicker">Perfil</p>
+          <h2 class="section__title" id="resumo-titulo">Resumo profissional</h2>
+          <div class="world" id="world" aria-hidden="true">
+            <img src="./imagem/cutouts/globo.webp" alt="" class="world__map" width="719" height="356" decoding="async" />
+            <svg class="world__links" viewBox="0 0 719 356" fill="none">
+              <g class="world__link" style="--i: 0">
+                <path class="world__arc" pathLength="1" d="M232 262 Q120 205 178 110" />
+                <path class="energy energy--glow" pathLength="1" d="M232 262 Q120 205 178 110" />
+                <path class="energy" pathLength="1" d="M232 262 Q120 205 178 110" />
+                <circle class="world__halo" cx="178" cy="110" r="13" />
+                <circle class="world__dot" cx="178" cy="110" r="6" />
+              </g>
+              <g class="world__link" style="--i: 1">
+                <path class="world__arc" pathLength="1" d="M232 262 Q205 135 268 110" />
+                <path class="energy energy--glow" pathLength="1" d="M232 262 Q205 135 268 110" />
+                <path class="energy" pathLength="1" d="M232 262 Q205 135 268 110" />
+                <circle class="world__halo" cx="268" cy="110" r="13" />
+                <circle class="world__dot" cx="268" cy="110" r="6" />
+              </g>
+              <g class="world__link" style="--i: 2">
+                <path class="world__arc" pathLength="1" d="M232 262 Q75 250 92 116" />
+                <path class="energy energy--glow" pathLength="1" d="M232 262 Q75 250 92 116" />
+                <path class="energy" pathLength="1" d="M232 262 Q75 250 92 116" />
+                <circle class="world__halo" cx="92" cy="116" r="13" />
+                <circle class="world__dot" cx="92" cy="116" r="6" />
+              </g>
+              <g class="world__link" style="--i: 3">
+                <path class="world__arc" pathLength="1" d="M232 262 Q305 120 402 166" />
+                <path class="energy energy--glow" pathLength="1" d="M232 262 Q305 120 402 166" />
+                <path class="energy" pathLength="1" d="M232 262 Q305 120 402 166" />
+                <circle class="world__halo" cx="402" cy="166" r="13" />
+                <circle class="world__dot" cx="402" cy="166" r="6" />
+              </g>
+              <g class="world__link" style="--i: 4">
+                <path class="world__arc" pathLength="1" d="M232 262 Q425 -10 590 122" />
+                <path class="energy energy--glow" pathLength="1" d="M232 262 Q425 -10 590 122" />
+                <path class="energy" pathLength="1" d="M232 262 Q425 -10 590 122" />
+                <circle class="world__halo" cx="590" cy="122" r="13" />
+                <circle class="world__dot" cx="590" cy="122" r="6" />
+              </g>
+              <g class="world__link" style="--i: 5">
+                <path class="world__arc" pathLength="1" d="M232 262 Q420 372 596 250" />
+                <path class="energy energy--glow" pathLength="1" d="M232 262 Q420 372 596 250" />
+                <path class="energy" pathLength="1" d="M232 262 Q420 372 596 250" />
+                <circle class="world__halo" cx="596" cy="250" r="13" />
+                <circle class="world__dot" cx="596" cy="250" r="6" />
+              </g>
+              <circle class="world__halo world__halo--home" cx="232" cy="262" r="18" />
+              <circle class="world__home" cx="232" cy="262" r="9" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="about-text">
+          <p>
+            Estudante de Sistemas de Informação na PUC-Campinas, com formação técnica em TI e experiência profissional em suporte técnico, manutenção de computadores e infraestrutura de TI.
+          </p>
+          <p>
+            Possuo conhecimentos em desenvolvimento Full Stack, integração de APIs, bancos de dados e inteligência artificial, adquiridos por meio de projetos pessoais, acadêmicos e cursos complementares.
+          </p>
+          <p>
+            Desenvolvo projetos de aplicações web, sistemas inteligentes e automações voltadas à otimização de tarefas. Tenho perfil proativo, interesse por tecnologia e foco na resolução de problemas e no aprimoramento contínuo dos meus conhecimentos.
+          </p>
+        </div>
+        <svg class="net net--right" viewBox="0 0 300 360" fill="none" aria-hidden="true">
+        <g class="net__traces">
+          <path d="M230 142 H258 L278 122 H1900" />
+          <path d="M230 182 H1900" />
+          <path d="M230 222 H258 L278 242 H1900" />
+          <path d="M160 125 V92" />
+          <path d="M134 239 V288 L112 310 H40" />
+          <path d="M186 239 V292 L208 314 H1900" />
+          <path d="M218 72 H250 L268 54 H1900" />
+          <path d="M90 182 H34" />
+</g>
+        <g class="net__flow"><path class="energy energy--glow" pathLength="1" d="M160 125 V92" /><path class="energy" pathLength="1" d="M160 125 V92" /><path class="energy energy--glow" pathLength="1" d="M230 142 H258 L278 122 H700" /><path class="energy" pathLength="1" d="M230 142 H258 L278 122 H700" /><path class="energy energy--glow" pathLength="1" d="M230 182 H700" /><path class="energy" pathLength="1" d="M230 182 H700" /><path class="energy energy--glow" pathLength="1" d="M230 222 H258 L278 242 H700" /><path class="energy" pathLength="1" d="M230 222 H258 L278 242 H700" /></g>
+        <g class="net__dots"><circle cx="34" cy="182" r="4" />
+          <circle cx="40" cy="310" r="4" />
+          <circle cx="278" cy="122" r="4" />
+          <circle cx="278" cy="242" r="4" />
+          <circle cx="208" cy="314" r="4" />
+          <circle cx="268" cy="54" r="4" />
+        </g>
+        <g class="net__device">
+          <path d="M125 92 H197 A20 20 0 0 0 199 52 A30 30 0 0 0 142 44 A24 24 0 0 0 125 92 Z" />
+          <rect x="90" y="125" width="140" height="34" rx="7" />
+          <rect x="90" y="165" width="140" height="34" rx="7" />
+          <rect x="90" y="205" width="140" height="34" rx="7" />
+          <path d="M154 142 H212 M154 182 H212 M154 222 H212" stroke-opacity="0.6" />
+          <path class="net__led" d="M108 142 h.01 M124 142 h.01 M108 182 h.01 M124 182 h.01 M108 222 h.01 M124 222 h.01" stroke-width="7" />
+        </g>
+        </svg>
+      </div>
+
+      <ul class="stats">
+        <li class="stats__item">
+          <svg class="stats__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 14.2 9.8 21.5 12 14.2 14.2 12 21.5 9.8 14.2 2.5 12 9.8 9.8Z" /></svg>
+          <strong class="stats__value">6</strong>
+          <span class="stats__label">Projetos em destaque</span>
+        </li>
+        <li class="stats__item">
+          <svg class="stats__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4.5l-3 15" /></svg>
+          <strong class="stats__value">16</strong>
+          <span class="stats__label">Tecnologias</span>
+        </li>
+        <li class="stats__item">
+          <svg class="stats__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 1.5 9.5 12 15l10.5-5.5ZM6 12v5c3.5 2.7 8.5 2.7 12 0v-5M22.5 9.5V16" /></svg>
+          <strong class="stats__value">4</strong>
+          <span class="stats__label">Formações e cursos</span>
+        </li>
+        <li class="stats__item stats__item--remote">
+          <svg class="stats__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" /><path d="M2.5 12h19M12 2.5c5.3 5.6 5.3 13.4 0 19M12 2.5c-5.3 5.6-5.3 13.4 0 19" /></svg>
+          <strong class="stats__value">Remoto</strong>
+          <span class="stats__label">Aberto ao Brasil e ao exterior</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section section--projects" id="projetos" aria-labelledby="projetos-titulo">
+      <div class="projects-head">
+        <p class="section__kicker">Seleção</p>
+        <div class="projects-head__title-row">
+          <h2 class="section__title projects-head__title" id="projetos-titulo">Projetos em destaque</h2>
+          <img
+            src="./imagem/cutouts/exclamacao.webp"
+            alt=""
+            class="sticker sticker--bang"
+            aria-hidden="true"
+            loading="lazy"
+          />
+        </div>
+        <p class="projects-head__sub">
+          Arraste para os lados, use as setas ou clique em um projeto.
+        </p>
+      </div>
+
+      <div class="projects-show">
+        <div class="projects-glow" aria-hidden="true"></div>
+        <div class="projects-ground" aria-hidden="true">
+          <div class="projects-ground__plane"><div class="projects-ground__grid" id="projects-floor"></div></div>
+        </div>
+        <div class="projects-stage" id="projects-stage" tabindex="0" role="group" aria-label="Projetos: use as setas do teclado para trocar">
+          <div class="projects-wall" id="projects-wall"></div>
+        </div>
+      </div>
+
+      <div class="project-tabs" id="projects-tabs" role="group" aria-label="Escolher projeto"></div>
+
+      <div class="project-info" id="project-info">
+        <div class="project-info__head" aria-live="polite">
+          <p class="project-info__counter" id="project-counter"></p>
+          <h3 class="project-info__title" id="project-title"></h3>
+          <p class="project-info__kind" id="project-kind"></p>
+        </div>
+        <div class="project-info__body">
+          <p class="project-info__desc" id="project-desc"></p>
+          <p class="project-info__role" id="project-role" hidden><strong>Minha parte</strong><span id="project-role-text"></span></p>
+          <ul class="project-info__tech" id="project-tech" aria-label="Tecnologias"></ul>
+        </div>
+        <div class="project-info__actions">
+          <a class="project-repo" id="project-repo" target="_blank" rel="noopener noreferrer"></a>
+          <button type="button" class="project-nav" id="project-prev" aria-label="Projeto anterior">←</button>
+          <button type="button" class="project-nav" id="project-next" aria-label="Próximo projeto">→</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="experiencias" aria-labelledby="experiencias-titulo">
+      <div class="tl-track" id="timeline-track">
+      <div class="tl-pin">
+      <div class="section__head section__head--split">
+        <div>
+          <p class="section__kicker">Trajetória</p>
+          <h2 class="section__title" id="experiencias-titulo">Experiência profissional</h2>
+        </div>
+        <img
+          src="./imagem/cutouts/notebook.webp"
+          alt=""
+          class="sticker sticker--notebook"
+          aria-hidden="true"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+
+      <div class="timeline" id="timeline">
+        <div class="timeline__rail" aria-hidden="true">
+          <span class="timeline__fill"></span>
+          <span class="timeline__head"></span>
+        </div>
+
+        <article class="tl-item">
+          <span class="tl-node" aria-hidden="true"></span>
+          <div class="tl-side">
+            <p class="tl-period">Nov 2022 – Set 2023</p>
+            <svg class="tl-art" viewBox="0 0 320 200" fill="none" aria-hidden="true">
+              <g transform="translate(320 0) scale(-1 1)">
+                <path class="tl-trace" pathLength="1" d="M268 100h52" />
+                <path class="tl-trace" pathLength="1" d="M144 58 116 30H40" />
+                <path class="tl-trace" pathLength="1" d="M128 100H16" />
+                <path class="tl-trace" pathLength="1" d="M144 142l-28 28H64" />
+                <g class="tl-dots"><circle cx="36" cy="30" r="4" /><circle cx="12" cy="100" r="4" /><circle cx="60" cy="170" r="4" /><path d="M66 24h12v12H66zM40 94h12v12H40zM88 164h12v12H88z" /></g>
+              </g>
+              <g transform="translate(122 100)">
+                <circle class="tl-spin" r="70" />
+                <circle class="tl-trace" pathLength="1" r="56" transform="rotate(-90)" />
+                <circle class="tl-core" r="42" />
+                <g class="tl-icon" transform="translate(-21.6 -21.6) scale(1.8)"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2z" /> <path d="M21 16v2a4 4 0 0 1-4 4h-5" /></g>
+              </g>
+            </svg>
+          </div>
+          <div class="tl-card">
+            <h3 class="tl-card__role">Assistente de Suporte de TI — Jovem Aprendiz</h3>
+            <p class="tl-card__company">TecWi Importadora e Distribuidora</p>
+            <ul class="clean-list">
+              <li>Atendimento e suporte técnico aos usuários.</li>
+              <li>Apoio às rotinas de infraestrutura de TI.</li>
+              <li>Suporte relacionado a computadores e equipamentos.</li>
+              <li>Auxílio nas atividades operacionais do setor de tecnologia.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="tl-item">
+          <span class="tl-node" aria-hidden="true"></span>
+          <div class="tl-side">
+            <p class="tl-period tl-period--now">Mar 2024 – Atualmente</p>
+            <svg class="tl-art" viewBox="0 0 320 200" fill="none" aria-hidden="true">
+              <g transform="translate(320 0) scale(-1 1)">
+                <path class="tl-trace" pathLength="1" d="M268 100h52" />
+                <path class="tl-trace" pathLength="1" d="M144 58 116 30H40" />
+                <path class="tl-trace" pathLength="1" d="M128 100H16" />
+                <path class="tl-trace" pathLength="1" d="M144 142l-28 28H64" />
+                <g class="tl-dots"><circle cx="36" cy="30" r="4" /><circle cx="12" cy="100" r="4" /><circle cx="60" cy="170" r="4" /><path d="M66 24h12v12H66zM40 94h12v12H40zM88 164h12v12H88z" /></g>
+              </g>
+              <g transform="translate(122 100)">
+                <circle class="tl-spin" r="70" />
+                <circle class="tl-trace" pathLength="1" r="56" transform="rotate(-90)" />
+                <circle class="tl-core" r="42" />
+                <g class="tl-icon" transform="translate(-21.6 -21.6) scale(1.8)"><rect width="20" height="14" x="2" y="3" rx="2" /> <line x1="8" x2="16" y1="21" y2="21" /> <line x1="12" x2="12" y1="17" y2="21" /></g>
+              </g>
+            </svg>
+          </div>
+          <div class="tl-card">
+            <h3 class="tl-card__role">Auxiliar de Laboratório de Informática</h3>
+            <p class="tl-card__company">PUC-Campinas</p>
+            <ul class="clean-list">
+              <li>Suporte técnico a usuários.</li>
+              <li>Manutenção e configuração de computadores.</li>
+              <li>Instalação e configuração de softwares.</li>
+              <li>Apoio à infraestrutura dos laboratórios de informática.</li>
+              <li>Identificação e resolução de problemas técnicos.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+      </div>
+      </div>
+    </section>
+
+    <section class="section" id="formacao" aria-labelledby="formacao-titulo">
+      <div class="section__head section__head--split">
+        <div>
+          <p class="section__kicker">Educação</p>
+          <h2 class="section__title" id="formacao-titulo">Formação &amp; Cursos</h2>
+          <p class="edu-hint">Passe o mouse ou toque em um painel para abrir.</p>
+        </div>
+        <img
+          src="./imagem/cutouts/estudo.webp"
+          alt=""
+          class="sticker sticker--cap"
+          aria-hidden="true"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+
+      <svg class="edu-symbols" width="0" height="0" aria-hidden="true">
+        <symbol id="edu-sistemas" viewBox="0 0 120 120"><ellipse pathLength="1" cx="60" cy="22" rx="24" ry="9" /><path pathLength="1" d="M36 22 V52 A24 9 0 0 0 84 52 V22" /><path pathLength="1" d="M36 37 A24 9 0 0 0 84 37" /><path pathLength="1" d="M60 61 V78" /><path pathLength="1" d="M24 90 V78 H96 V90" /><path pathLength="1" d="M60 78 V90" /><rect pathLength="1" x="12" y="90" width="24" height="18" rx="4" /><rect pathLength="1" x="48" y="90" width="24" height="18" rx="4" /><rect pathLength="1" x="84" y="90" width="24" height="18" rx="4" /></symbol>
+        <symbol id="edu-hardware" viewBox="0 0 120 120"><rect pathLength="1" x="30" y="30" width="60" height="60" rx="8" /><rect pathLength="1" x="45" y="45" width="30" height="30" rx="4" /><path pathLength="1" d="M44 30 V12" /><path pathLength="1" d="M60 30 V12" /><path pathLength="1" d="M76 30 V12" /><path pathLength="1" d="M44 90 V108" /><path pathLength="1" d="M60 90 V108" /><path pathLength="1" d="M76 90 V108" /><path pathLength="1" d="M30 44 H12" /><path pathLength="1" d="M30 60 H12" /><path pathLength="1" d="M30 76 H12" /><path pathLength="1" d="M90 44 H108" /><path pathLength="1" d="M90 60 H108" /><path pathLength="1" d="M90 76 H108" /></symbol>
+        <symbol id="edu-web" viewBox="0 0 120 120"><rect pathLength="1" x="10" y="20" width="100" height="78" rx="9" /><path pathLength="1" d="M10 38 H110" /><path pathLength="1" d="M46 54 L32 68 L46 82" /><path pathLength="1" d="M66 52 L56 84" /><path pathLength="1" d="M76 54 L90 68 L76 82" /><circle pathLength="1" cx="21" cy="29" r="2.5" /><circle pathLength="1" cx="30" cy="29" r="2.5" /><circle pathLength="1" cx="39" cy="29" r="2.5" /></symbol>
+        <symbol id="edu-ia" viewBox="0 0 120 120"><path pathLength="1" d="M34 70 A20 20 0 0 1 32 31 A28 28 0 0 1 84 24 A23 23 0 0 1 88 70 Z" /><path pathLength="1" d="M40 70 V86" /><path pathLength="1" d="M60 70 V96" /><path pathLength="1" d="M80 70 V86" /><path pathLength="1" d="M46 50 L60 36 L76 50 M60 36 V57 M46 50 L60 57 L76 50" /><circle pathLength="1" cx="40" cy="91" r="5" /><circle pathLength="1" cx="60" cy="101" r="5" /><circle pathLength="1" cx="80" cy="91" r="5" /><circle pathLength="1" cx="60" cy="35" r="4" /><circle pathLength="1" cx="45" cy="50" r="4" /><circle pathLength="1" cx="77" cy="50" r="4" /><circle pathLength="1" cx="60" cy="57" r="4" /></symbol>
+      </svg>
+      <div class="edu-stage" id="edu-stage">
+        <article class="edu-panel is-open">
+          <h3 class="edu-panel__head">
+            <button type="button" class="edu-panel__btn" id="edu-btn-sistemas" aria-expanded="true" aria-controls="edu-body-sistemas">
+              <svg class="edu-panel__icon" aria-hidden="true"><use href="#edu-sistemas" /></svg>
+              <span class="edu-panel__label">Sistemas de Informação</span>
+            </button>
+          </h3>
+          <div class="edu-panel__body" id="edu-body-sistemas" role="region" aria-labelledby="edu-btn-sistemas">
+            <div class="edu-panel__inner">
+              <div class="edu-panel__text">
+                <p class="edu-panel__meta">Formação acadêmica <span>Graduação em andamento, 7º&nbsp;semestre</span></p>
+                <h4 class="edu-panel__title">Bacharelado em Sistemas de Informação</h4>
+                <p class="edu-panel__place">PUC-Campinas</p>
+                <ul class="subjects">
+                  <li><strong>Inteligência artificial</strong><span>Dois semestres, com álgebra linear e estatística</span></li>
+                  <li><strong>Arquitetura de software</strong><span>Padrões, engenharia e análise de sistemas</span></li>
+                  <li><strong>Sistemas operacionais e redes</strong><span>Com arquitetura de computadores</span></li>
+                  <li><strong>Banco de dados</strong><span>Três níveis, até o avançado, e estrutura de dados</span></li>
+                  <li><strong>Programação</strong><span>Orientada a objetos, web, mobile e paralela</span></li>
+                </ul>
+              </div>
+              <svg class="edu-panel__art" aria-hidden="true"><use href="#edu-sistemas" /></svg>
+            </div>
+          </div>
+        </article>
+        <article class="edu-panel">
+          <h3 class="edu-panel__head">
+            <button type="button" class="edu-panel__btn" id="edu-btn-hardware" aria-expanded="false" aria-controls="edu-body-hardware">
+              <svg class="edu-panel__icon" aria-hidden="true"><use href="#edu-hardware" /></svg>
+              <span class="edu-panel__label">Técnico em TI</span>
+            </button>
+          </h3>
+          <div class="edu-panel__body" id="edu-body-hardware" role="region" aria-labelledby="edu-btn-hardware">
+            <div class="edu-panel__inner">
+              <div class="edu-panel__text">
+                <p class="edu-panel__meta">Formação acadêmica <span>Jan 2020 – Dez 2021</span></p>
+                <h4 class="edu-panel__title">Ensino Médio com formação técnica em TI</h4>
+                <p class="edu-panel__place">Senac São Paulo</p>
+                <ul class="clean-list">
+                  <li>Assistente de Suporte e Manutenção de Computadores.</li>
+                  <li>Assistente de Operação de Redes.</li>
+                  <li>Montagem e manutenção de hardware.</li>
+                </ul>
+              </div>
+              <svg class="edu-panel__art" aria-hidden="true"><use href="#edu-hardware" /></svg>
+            </div>
+          </div>
+        </article>
+        <article class="edu-panel">
+          <h3 class="edu-panel__head">
+            <button type="button" class="edu-panel__btn" id="edu-btn-web" aria-expanded="false" aria-controls="edu-body-web">
+              <svg class="edu-panel__icon" aria-hidden="true"><use href="#edu-web" /></svg>
+              <span class="edu-panel__label">Criação de Sites</span>
+            </button>
+          </h3>
+          <div class="edu-panel__body" id="edu-body-web" role="region" aria-labelledby="edu-btn-web">
+            <div class="edu-panel__inner">
+              <div class="edu-panel__text">
+                <p class="edu-panel__meta">Curso complementar</p>
+                <h4 class="edu-panel__title">Criação de Sites com Marketing Digital</h4>
+                <p class="edu-panel__place">SENAI Valinhos</p>
+                <ul class="clean-list">
+                  <li>Fundamentos de informática.</li>
+                  <li>Metodologias ágeis.</li>
+                  <li>Versionamento com Git e GitHub.</li>
+                  <li>Design de interfaces.</li>
+                  <li>Desenvolvimento de páginas web.</li>
+                </ul>
+              </div>
+              <svg class="edu-panel__art" aria-hidden="true"><use href="#edu-web" /></svg>
+            </div>
+          </div>
+        </article>
+        <article class="edu-panel">
+          <h3 class="edu-panel__head">
+            <button type="button" class="edu-panel__btn" id="edu-btn-ia" aria-expanded="false" aria-controls="edu-body-ia">
+              <svg class="edu-panel__icon" aria-hidden="true"><use href="#edu-ia" /></svg>
+              <span class="edu-panel__label">IA em Nuvem</span>
+            </button>
+          </h3>
+          <div class="edu-panel__body" id="edu-body-ia" role="region" aria-labelledby="edu-btn-ia">
+            <div class="edu-panel__inner">
+              <div class="edu-panel__text">
+                <p class="edu-panel__meta">Curso complementar <span>Ago 2022 – Set 2022</span></p>
+                <h4 class="edu-panel__title">Implantação de Serviços de Inteligência Artificial em Nuvem – Microsoft AI-900</h4>
+                <p class="edu-panel__place">SENAI São Paulo</p>
+                <ul class="clean-list">
+                  <li>Fundamentos de inteligência artificial.</li>
+                  <li>Aplicações de IA em plataformas de nuvem.</li>
+                  <li>Conhecimentos introdutórios em serviços de inteligência artificial da Microsoft.</li>
+                </ul>
+              </div>
+              <svg class="edu-panel__art" aria-hidden="true"><use href="#edu-ia" /></svg>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="competencias" aria-labelledby="competencias-titulo">
+      <div class="section__head section__head--split">
+        <div>
+          <p class="section__kicker">Stack &amp; Perfil</p>
+          <h2 class="section__title" id="competencias-titulo">Competências técnicas</h2>
+        </div>
+        <img
+          src="./imagem/cutouts/elemento.webp"
+          alt=""
+          class="sticker sticker--wireframe"
+          aria-hidden="true"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-card">
+          <h3 class="skill-card__title">Linguagens de programação</h3>
+          <ul class="tech-list">
+            <li><img src="./imagem/icones/python.svg" alt="" width="24" height="24" loading="lazy" />Python</li>
+            <li><img src="./imagem/icones/java.svg" alt="" width="24" height="24" loading="lazy" />Java</li>
+            <li><img src="./imagem/icones/javascript.svg" alt="" width="24" height="24" loading="lazy" />JavaScript</li>
+          </ul>
+        </div>
+
+        <div class="skill-card">
+          <h3 class="skill-card__title">Conhecimentos básicos</h3>
+          <ul class="tech-list">
+            <li><img src="./imagem/icones/kotlin.svg" alt="" width="24" height="24" loading="lazy" />Kotlin</li>
+            <li><img src="./imagem/icones/go.svg" alt="" width="24" height="24" loading="lazy" />Go</li>
+          </ul>
+        </div>
+
+        <div class="skill-card">
+          <h3 class="skill-card__title">Desenvolvimento web</h3>
+          <ul class="tech-list">
+            <li><img src="./imagem/icones/html5.svg" alt="" width="24" height="24" loading="lazy" />HTML</li>
+            <li><img src="./imagem/icones/css.svg" alt="" width="24" height="24" loading="lazy" />CSS</li>
+            <li><img src="./imagem/icones/react.svg" alt="" width="24" height="24" loading="lazy" />React</li>
+            <li><img src="./imagem/icones/nextdotjs.svg" alt="" width="24" height="24" loading="lazy" />Next.js</li>
+            <li><img src="./imagem/icones/nodedotjs.svg" alt="" width="24" height="24" loading="lazy" />Node.js</li>
+            <li><img src="./imagem/icones/webhook.svg" alt="" width="24" height="24" loading="lazy" />Integração de APIs</li>
+          </ul>
+        </div>
+
+        <div class="skill-card">
+          <h3 class="skill-card__title">Banco de dados</h3>
+          <ul class="tech-list">
+            <li><img src="./imagem/icones/database.svg" alt="" width="24" height="24" loading="lazy" />SQL</li>
+            <li><img src="./imagem/icones/postgresql.svg" alt="" width="24" height="24" loading="lazy" />PostgreSQL</li>
+            <li><img src="./imagem/icones/mongodb.svg" alt="" width="24" height="24" loading="lazy" />MongoDB</li>
+          </ul>
+        </div>
+
+        <div class="skill-card">
+          <h3 class="skill-card__title">Ferramentas</h3>
+          <ul class="tech-list">
+            <li><img src="./imagem/icones/docker.svg" alt="" width="24" height="24" loading="lazy" />Docker</li>
+            <li><img src="./imagem/icones/git.svg" alt="" width="24" height="24" loading="lazy" />Git</li>
+            <li><img src="./imagem/icones/github.svg" alt="" width="24" height="24" loading="lazy" />GitHub</li>
+          </ul>
+        </div>
+
+        <div class="skill-card">
+          <h3 class="skill-card__title">Inteligência artificial</h3>
+          <ul class="tag-list tag-list--icons">
+            <li><img src="./imagem/icones/brain-circuit.svg" alt="" width="24" height="24" loading="lazy" />Machine Learning</li>
+            <li><img src="./imagem/icones/thumbs-up.svg" alt="" width="24" height="24" loading="lazy" />Sistemas de recomendação</li>
+            <li><img src="./imagem/icones/sparkles.svg" alt="" width="24" height="24" loading="lazy" />Integração de IA</li>
+          </ul>
+        </div>
+
+        <div class="skill-card">
+          <h3 class="skill-card__title">Infraestrutura de TI</h3>
+          <ul class="tag-list tag-list--icons">
+            <li><img src="./imagem/icones/headset.svg" alt="" width="24" height="24" loading="lazy" />Suporte técnico</li>
+            <li><img src="./imagem/icones/network.svg" alt="" width="24" height="24" loading="lazy" />Redes</li>
+            <li><img src="./imagem/icones/cpu.svg" alt="" width="24" height="24" loading="lazy" />Hardware</li>
+            <li><img src="./imagem/icones/wrench.svg" alt="" width="24" height="24" loading="lazy" />Manutenção de computadores</li>
+            <li><img src="./imagem/icones/settings.svg" alt="" width="24" height="24" loading="lazy" />Configuração de sistemas</li>
+          </ul>
+        </div>
+
+        <div class="skill-card">
+          <h3 class="skill-card__title">Automação</h3>
+          <ul class="tag-list tag-list--icons">
+            <li><img src="./imagem/icones/square-terminal.svg" alt="" width="24" height="24" loading="lazy" />Desenvolvimento de scripts</li>
+            <li><img src="./imagem/icones/zap.svg" alt="" width="24" height="24" loading="lazy" />Otimização de tarefas</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="soft-skills">
+        <h3 class="group-label">Competências comportamentais</h3>
+        <ul class="tag-list tag-list--soft">
+          <li>Proatividade</li>
+          <li>Trabalho em equipe</li>
+          <li>Organização</li>
+          <li>Resolução de problemas</li>
+          <li>Comunicação</li>
+          <li>Interesse em aprendizado contínuo</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="contact-footer" id="contato" aria-labelledby="contato-titulo">
+    <div class="contact-footer__glow" aria-hidden="true"></div>
+
+    <video
+      id="footer-video"
+      class="contact-footer__video"
+      muted
+      loop
+      playsinline
+      preload="none"
+      aria-hidden="true"
+    >
+      <source media="(max-width: 900px)" src="./videos/footer-loop-celular.mp4" type="video/mp4" />
+      <source src="./videos/footer-loop.mp4?v=2" type="video/mp4" />
+    </video>
+
+    <div class="contact-footer__scrim" aria-hidden="true"></div>
+
+    <div class="contact-footer__inner">
+      <div class="contact-hero">
+        <p class="section__kicker">Fale comigo</p>
+        <h2 class="contact-hero__title" id="contato-titulo">
+          Vamos criar juntos
+          <span>e tirar suas ideias do papel?</span>
+        </h2>
+        <p class="contact-hero__text">Aberto a oportunidades, estágios e projetos em tecnologia.</p>
+        <a class="contact-hero__mail" href="mailto:silveirajoao046@gmail.com">silveirajoao046@gmail.com</a>
+      </div>
+
+      <!-- As mensagens vão para o Formspree; para mudar o destino, troque o endereço em "action" -->
+      <form
+        class="contact-form"
+        id="contact-form"
+        action="https://formspree.io/f/xaygqrkn"
+        method="POST"
+        novalidate
+      >
+        <input type="hidden" name="_subject" value="Nova mensagem pelo portfólio" />
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" hidden />
+        <div class="contact-form__grid">
+          <label class="field">
+            <span class="field__label">Seu nome*</span>
+            <input
+              type="text"
+              name="nome"
+              placeholder="Como posso te chamar?"
+              required
+              autocomplete="name"
+            />
+          </label>
+
+          <label class="field">
+            <span class="field__label">Seu e-mail*</span>
+            <input
+              type="email"
+              name="email"
+              placeholder="voce@exemplo.com"
+              required
+              autocomplete="email"
+            />
+          </label>
+
+          <label class="field field--full">
+            <span class="field__label">Mensagem*</span>
+            <textarea
+              name="mensagem"
+              rows="4"
+              placeholder="Conte um pouco sobre a vaga, projeto ou ideia..."
+              required
+            ></textarea>
+          </label>
+        </div>
+
+        <div class="contact-form__actions">
+          <button type="submit" class="contact-submit">
+            Enviar mensagem <span aria-hidden="true">↗</span>
+          </button>
+          <p class="contact-form__status" id="contact-status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </div>
+  </footer>
+
+  <script src="./script.js?v=25"></script>
+</body>
+</html>

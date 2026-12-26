@@ -1,0 +1,15 @@
+.claude/
+.vercel
+
+# Originais pesados que o site não usa
+/videos/*
+!/videos/abertura.mp4
+!/videos/abertura-celular.mp4
+!/videos/footer-loop.mp4
+!/videos/footer-loop-celular.mp4
+/imagem/*.jpg
+!/imagem/previa.jpg
+/imagem/arrasto.webp
+/imagem/cutouts/*.png
+/imagem/logo/logo.png
+/imagem/logo/favicon-512x512.png
