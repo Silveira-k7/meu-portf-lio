@@ -267,6 +267,30 @@ a {
   transform: translateY(-2px);
 }
 
+/* Troca de idioma, no canto da abertura */
+.lang-switch {
+  position: absolute;
+  z-index: 3;
+  top: clamp(0.9rem, 2.6vh, 1.6rem);
+  right: calc((100% - var(--container)) / 2);
+  display: grid;
+  place-items: center;
+  min-height: 2.75rem;
+  padding-inline: 1.1rem;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+  background-color: rgba(0, 0, 0, 0.55);
+  font-size: 0.92rem;
+  font-weight: 600;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.lang-switch:hover,
+.lang-switch:focus-visible {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
 /* ===== MENU — entra quando a abertura sai da tela ===== */
 .site-nav {
   position: fixed;

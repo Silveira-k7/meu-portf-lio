@@ -1,3 +1,8 @@
+// O mesmo script serve as duas versões: / (português) e /en/ (inglês)
+const EN = document.documentElement.lang === 'en';
+const tr = (pt, en) => (EN ? en : pt);
+const ROOT = EN ? '/' : './';
+
 (() => {
   const hero = document.getElementById('inicio');
   const heroVideo = document.getElementById('hero-video');
@@ -164,21 +169,21 @@
       const mensagem = form.elements.mensagem.value.trim();
 
       if (!nome || !email || !mensagem) {
-        status.textContent = 'Preencha nome, e-mail e mensagem para enviar.';
+        status.textContent = tr('Preencha nome, e-mail e mensagem para enviar.', 'Please fill in your name, email and message.');
         return;
       }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        status.textContent = 'Informe um endereço de e-mail válido.';
+        status.textContent = tr('Informe um endereço de e-mail válido.', 'Please enter a valid email address.');
         return;
       }
 
       if (form.action.includes('SEU_CODIGO')) {
-        status.textContent = 'O envio ainda não está ativo. Tente novamente mais tarde.';
+        status.textContent = tr('O envio ainda não está ativo. Tente novamente mais tarde.', 'The form is not active yet. Please try again later.');
         return;
       }
 
       submitButton.disabled = true;
-      status.textContent = 'Enviando...';
+      status.textContent = tr('Enviando...', 'Sending...');
       try {
         const response = await fetch(form.action, {
           method: 'POST',
@@ -187,11 +192,11 @@
         });
         if (!response.ok) throw new Error(`Formspree respondeu ${response.status}`);
         form.reset();
-        status.textContent = 'Mensagem enviada! Obrigado pelo contato, respondo em breve.';
+        status.textContent = tr('Mensagem enviada! Obrigado pelo contato, respondo em breve.', 'Message sent! Thanks for reaching out, I will reply soon.');
       } catch (error) {
         console.error(error);
         // O texto digitado é mantido para a pessoa poder tentar de novo
-        status.textContent = 'Não foi possível enviar agora. Tente novamente em instantes.';
+        status.textContent = tr('Não foi possível enviar agora. Tente novamente em instantes.', 'Could not send right now. Please try again in a moment.');
       } finally {
         submitButton.disabled = false;
       }
@@ -208,83 +213,83 @@
   const projects = [
     {
       name: 'Gabaritei',
-      kind: 'Plataforma educacional inteligente',
+      kind: tr('Plataforma educacional inteligente', 'Smart learning platform'),
       github: 'https://github.com/italodsz/Gabaritei---PI-VI',
-      tech: ['Python', 'FastAPI', 'SQLite', 'Machine Learning', 'TRI'],
-      desc: 'Plataforma de estudos para o ENEM, feita em equipe, com 2.657 questões reais e recomendação personalizada para cada estudante.',
-      role: 'Comecei o dataset, com a limpeza e a seleção dos dados. Depois fiquei responsável pelo recomendador de dificuldade, que usa a TRI para indicar questões no nível do aluno.',
+      tech: ['Python', 'FastAPI', 'SQLite', 'Machine Learning', tr('TRI', 'IRT')],
+      desc: tr('Plataforma de estudos para o ENEM, feita em equipe, com 2.657 questões reais e recomendação personalizada para cada estudante.', 'Study platform for ENEM, Brazil\'s national college entrance exam. Built by a team, with 2,657 real questions and personalized recommendations for each student.'),
+      role: tr('Comecei o dataset, com a limpeza e a seleção dos dados. Depois fiquei responsável pelo recomendador de dificuldade, que usa a TRI para indicar questões no nível do aluno.', 'I started the dataset, cleaning and selecting the data. Then I took charge of the difficulty recommender, which uses Item Response Theory (IRT) to suggest questions at the student\'s level.'),
       // Telas reais: início do app e, por cima, a conta do recomendador de dificuldade
       visual: scene(`
         <defs><clipPath id="gb-a"><rect x="322" y="190" width="302" height="167" rx="12" /></clipPath></defs>
         <rect width="640" height="372" fill="#f9f9f9" />
-        <image href="./imagem/projetos/gabaritei-inicio.webp" width="745" height="372" />
+        <image href="${ROOT}imagem/projetos/gabaritei-inicio.webp" width="745" height="372" />
         <rect x="316" y="184" width="314" height="179" rx="16" fill="#0b0a0a" fill-opacity="0.22" />
-        <image href="./imagem/projetos/gabaritei-recomendador.webp" x="322" y="190" width="302" height="167" clip-path="url(#gb-a)" />
+        <image href="${ROOT}imagem/projetos/gabaritei-recomendador.webp" x="322" y="190" width="302" height="167" clip-path="url(#gb-a)" />
         <rect x="322" y="190" width="302" height="167" rx="12" fill="none" stroke="#ef7b52" stroke-width="2" />
       `),
     },
     {
       name: 'Bot Lembrar',
-      kind: 'Assistente pessoal com IA',
+      kind: tr('Assistente pessoal com IA', 'AI personal assistant'),
       github: 'https://github.com/Silveira-k7/bot-lembrar',
       tech: ['Python', 'FastAPI', 'SQLite', 'SQLAlchemy', 'OpenAI API', 'Twilio', 'APScheduler'],
-      desc: 'Assistente pessoal integrado ao WhatsApp para gerenciamento de tarefas, interpretação de mensagens em linguagem natural e envio automático de lembretes personalizados.',
+      desc: tr('Assistente pessoal integrado ao WhatsApp para gerenciamento de tarefas, interpretação de mensagens em linguagem natural e envio automático de lembretes personalizados.', 'WhatsApp assistant that manages tasks, understands messages written in natural language and sends personalized reminders automatically.'),
       visual: scene(`
         ${panel(24, 22, 392, 328)}
         <circle cx="56" cy="54" r="15" fill="#ef7b52" /><path d="M49 54 l5 5 l9 -10" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
         ${label(82, 60, 'Bot Lembrar', 'sc-strong')}
         <path d="M24 86 H416" stroke="#fff" stroke-opacity="0.12" />
         <rect x="112" y="106" width="284" height="50" rx="16" fill="#ef7b52" />
-        ${label(130, 137, 'Me lembra da prova amanhã às 19h', 'sc-dark')}
+        ${label(130, 137, tr('Me lembra da prova amanhã às 19h', 'Remind me: exam tomorrow at 7 pm'), 'sc-dark')}
         <g class="sc-late"><rect x="44" y="172" width="262" height="50" rx="16" fill="#fff" fill-opacity="0.12" />
-        ${label(62, 203, 'Lembrete salvo: amanhã, 19h')}</g>
+        ${label(62, 203, tr('Lembrete salvo: amanhã, 19h', 'Saved: tomorrow, 7 pm'))}</g>
         <g class="sc-later"><rect x="44" y="250" width="352" height="76" rx="16" fill="#fff" fill-opacity="0.06" stroke="#ef7b52" stroke-width="1.5" />
         <path d="M74 296 h28 c-4 -5 -4 -9 -4 -14 a10 10 0 0 0 -20 0 c0 5 0 9 -4 14 z M84 302 a5 5 0 0 0 8 0" stroke="#ef7b52" stroke-width="2.5" fill="none" stroke-linejoin="round" />
-        ${label(122, 283, 'Lembrete automático', 'sc-strong')}${label(122, 307, 'Prova hoje às 19h', 'sc-small')}</g>
-        ${['WhatsApp', 'FastAPI', 'IA', 'SQLite'].map((t, i) => `${panel(446, 22 + i * 87, 170, 67)}${label(531, 61 + i * 87, t, 'sc-strong', 'text-anchor="middle"')}${i ? `<path class="sc-draw" pathLength="1" d="M531 ${2 + i * 87} V${22 + i * 87}" />` : ''}`).join('')}
+        ${label(122, 283, tr('Lembrete automático', 'Automatic reminder'), 'sc-strong')}${label(122, 307, tr('Prova hoje às 19h', 'Exam today at 7 pm'), 'sc-small')}</g>
+        ${['WhatsApp', 'FastAPI', tr('IA', 'AI'), 'SQLite'].map((t, i) => `${panel(446, 22 + i * 87, 170, 67)}${label(531, 61 + i * 87, t, 'sc-strong', 'text-anchor="middle"')}${i ? `<path class="sc-draw" pathLength="1" d="M531 ${2 + i * 87} V${22 + i * 87}" />` : ''}`).join('')}
       `),
     },
     {
       name: 'Pergamum',
-      kind: 'Extensão de navegador',
+      kind: tr('Extensão de navegador', 'Browser extension'),
       github: 'https://github.com/Silveira-k7/pergamum-estensao',
       tech: ['JavaScript', 'HTML', 'CSS', 'FastAPI', 'SQLite'],
-      desc: 'Extensão para Chrome e Edge que captura os dados de empréstimo de notebooks na tela do Pergamum e salva em uma API própria, sem digitar tudo de novo. O painel já reúne 420 registros.',
+      desc: tr('Extensão para Chrome e Edge que captura os dados de empréstimo de notebooks na tela do Pergamum e salva em uma API própria, sem digitar tudo de novo. O painel já reúne 420 registros.', 'Chrome and Edge extension that captures laptop loan data from the Pergamum library system and saves it to a custom API, so nobody has to type it again. The dashboard already holds 420 records.'),
       // Telas reais: painel (dados dos alunos cobertos) e a janela da extensão por cima
       visual: scene(`
         <defs><clipPath id="pg-a"><rect x="348" y="152" width="268" height="212" rx="12" /></clipPath></defs>
         <rect width="640" height="372" fill="#f3f6fa" />
-        <image href="./imagem/projetos/pergamum-painel.webp" width="925" height="372" />
+        <image href="${ROOT}imagem/projetos/pergamum-painel.webp" width="925" height="372" />
         <rect x="342" y="146" width="280" height="224" rx="16" fill="#0b0a0a" fill-opacity="0.22" />
-        <image href="./imagem/projetos/pergamum-extensao.webp" x="348" y="152" width="268" height="212" clip-path="url(#pg-a)" />
+        <image href="${ROOT}imagem/projetos/pergamum-extensao.webp" x="348" y="152" width="268" height="212" clip-path="url(#pg-a)" />
         <rect x="348" y="152" width="268" height="212" rx="12" fill="none" stroke="#ef7b52" stroke-width="2" />
       `),
     },
     {
-      name: 'Dashboard de Colisão',
-      kind: 'Análise de dados',
+      name: tr('Dashboard de Colisão', 'Traffic Crash Dashboard'),
+      kind: tr('Análise de dados', 'Data analysis'),
       github: 'https://github.com/Silveira-k7/Dashboard-de-Colisao',
-      tech: ['Python', 'Dash', 'Visualização de dados'],
-      desc: 'Dashboards interativos com dados abertos da PRF sobre colisões de trânsito, para analisar gravidade, localização e comparação entre grupos.',
+      tech: ['Python', 'Dash', tr('Visualização de dados', 'Data visualization')],
+      desc: tr('Dashboards interativos com dados abertos da PRF sobre colisões de trânsito, para analisar gravidade, localização e comparação entre grupos.', 'Interactive dashboards built on open data from Brazil\'s Federal Highway Police, to explore crash severity, location and differences between groups.'),
       // Tela real do dashboard
       visual: scene(`
         <rect width="640" height="372" fill="#f7f9fc" />
-        <image href="./imagem/projetos/dashboard-colisao.webp" y="8" width="640" height="348" />
+        <image href="${ROOT}imagem/projetos/dashboard-colisao.webp" y="8" width="640" height="348" />
       `),
     },
     {
-      name: 'Projeto Integrador IV',
-      kind: 'Plataforma de consultoria',
+      name: tr('Projeto Integrador IV', 'Consulting Platform'),
+      kind: tr('Plataforma de consultoria', 'Web platform'),
       github: 'https://github.com/OctavioNascimento23/SI-PI4-2025-T1-G05',
       tech: ['Java', 'Spring Boot', 'React', 'PostgreSQL', 'WebSocket'],
-      desc: 'Plataforma web feita em equipe na faculdade que conecta clientes e consultores, com projetos, chat em tempo real e roadmaps gerados em PDF.',
-      role: 'Fiquei com o back-end: montei a primeira versão, com as tabelas do banco, as rotas da API e o Docker.',
+      desc: tr('Plataforma web feita em equipe na faculdade que conecta clientes e consultores, com projetos, chat em tempo real e roadmaps gerados em PDF.', 'Web platform built by a university team that connects clients and consultants, with projects, real-time chat and roadmaps exported to PDF.'),
+      role: tr('Fiquei com o back-end: montei a primeira versão, com as tabelas do banco, as rotas da API e o Docker.', 'I worked on the back end: I built the first version, with the database tables, API routes and Docker setup.'),
       visual: scene(`
         ${panel(24, 22, 350, 328)}
-        ${label(46, 56, 'Chat do projeto', 'sc-strong')}
+        ${label(46, 56, tr('Chat do projeto', 'Project chat'), 'sc-strong')}
         <path d="M24 76 H374" stroke="#fff" stroke-opacity="0.12" />
-        ${label(46, 104, 'Cliente', 'sc-small')}<rect x="44" y="114" width="226" height="44" rx="14" fill="#fff" fill-opacity="0.11" />${bar(62, 132, 176, 0.6)}
-        ${label(352, 186, 'Consultor', 'sc-small', 'text-anchor="end"')}<rect x="124" y="196" width="230" height="44" rx="14" fill="#ef7b52" />${bar(142, 214, 180, 0.95)}
+        ${label(46, 104, tr('Cliente', 'Client'), 'sc-small')}<rect x="44" y="114" width="226" height="44" rx="14" fill="#fff" fill-opacity="0.11" />${bar(62, 132, 176, 0.6)}
+        ${label(352, 186, tr('Consultor', 'Consultant'), 'sc-small', 'text-anchor="end"')}<rect x="124" y="196" width="230" height="44" rx="14" fill="#ef7b52" />${bar(142, 214, 180, 0.95)}
         <g class="sc-late"><rect x="124" y="254" width="230" height="70" rx="14" fill="#fff" fill-opacity="0.06" stroke="#ef7b52" stroke-width="1.5" />
         <path d="M144 270 h18 l9 9 v29 h-27 z M162 270 v9 h9" fill="none" stroke="#ef7b52" stroke-width="2.2" stroke-linejoin="round" />
         ${label(188, 295, 'Roadmap.pdf', 'sc-strong')}</g>
@@ -297,16 +302,16 @@
     },
     {
       name: 'Zik',
-      kind: 'Jogo de raciocínio lógico',
+      kind: tr('Jogo de raciocínio lógico', 'Logic puzzle game'),
       demo: 'https://zik.joao-silveira163.workers.dev/',
-      demoLabel: 'Jogar agora ↗',
-      tech: ['Cocos', 'Lógica', 'Algoritmos', 'Geração procedural'],
-      desc: 'Ligue os números em ordem com uma única trilha, sem cruzar, até preencher todas as casas. Tem níveis de dificuldade, cronômetro, dicas e ranking.',
+      demoLabel: tr('Jogar agora ↗', 'Play now ↗'),
+      tech: ['Cocos', tr('Lógica', 'Logic'), tr('Algoritmos', 'Algorithms'), tr('Geração procedural', 'Procedural generation')],
+      desc: tr('Ligue os números em ordem com uma única trilha, sem cruzar, até preencher todas as casas. Tem níveis de dificuldade, cronômetro, dicas e ranking.', 'Connect the numbers in order with a single path, without crossing it, until every cell is filled. It has difficulty levels, a timer, hints and a leaderboard.'),
       // Telas reais do jogo
       visual: scene(`
         <defs><clipPath id="zik-a"><rect x="66" y="28" width="236" height="425" rx="22" /></clipPath><clipPath id="zik-b"><rect x="338" y="28" width="236" height="425" rx="22" /></clipPath></defs>
-        <image href="./imagem/projetos/zik-inicio.webp" x="66" y="28" width="236" height="425" clip-path="url(#zik-a)" />
-        <image href="./imagem/projetos/zik-fase.webp" x="338" y="28" width="236" height="425" clip-path="url(#zik-b)" />
+        <image href="${ROOT}imagem/projetos/zik-inicio.webp" x="66" y="28" width="236" height="425" clip-path="url(#zik-a)" />
+        <image href="${ROOT}imagem/projetos/zik-fase.webp" x="338" y="28" width="236" height="425" clip-path="url(#zik-b)" />
       `),
     },
   ];
@@ -383,7 +388,7 @@
         return item;
       }));
       const url = project.demo || project.github;
-      repoEl.textContent = project.demo ? project.demoLabel : project.github ? 'Ver no GitHub ↗' : 'GitHub em breve';
+      repoEl.textContent = project.demo ? project.demoLabel : project.github ? tr('Ver no GitHub ↗', 'View on GitHub ↗') : tr('GitHub em breve', 'GitHub coming soon');
       if (url) {
         repoEl.href = url;
         repoEl.removeAttribute('aria-disabled');
